@@ -4,9 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
-
-const WINDOW_MIN = 15;
-const MAX_FAIL = 5;
+import { isLoginRateLimited, LOGIN_RATE_LIMIT_WINDOW_MS } from "./auth-rules";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function logAttempt(
@@ -25,14 +23,18 @@ async function logAttempt(
 function reqMeta() {
   let ip: string | undefined;
   let device: string | undefined;
-  try { ip = getRequestIP({ xForwardedFor: true }) ?? undefined; } catch { /* noop */ }
+  // Use the platform-provided client address, never caller-controlled X-Forwarded-For.
+  try {
+    const sourceIp = getRequestIP() ?? getRequestHeader("cf-connecting-ip");
+    ip = sourceIp?.trim() || undefined;
+  } catch { /* noop */ }
   try { device = getRequestHeader("user-agent") ?? undefined; } catch { /* noop */ }
   return { ip, device };
 }
 
 /**
  * PUBLIC endpoint — no auth middleware. Enforces:
- *   1. Rate limit per email (5 fails / 15 min → 15 min lockout)
+ *   1. Rate limit per trusted request source (5 fails / 15 min)
  *   2. Allowlist check against approved_emails
  *   3. Server-side password sign-in (only then returns session tokens)
  * Every attempt is written to login_attempts.
@@ -49,16 +51,21 @@ export const attemptSignIn = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const meta = reqMeta();
 
-    // 1. Rate limit
-    const since = new Date(Date.now() - WINDOW_MIN * 60_000).toISOString();
-    const { data: recent } = await supabaseAdmin
-      .from("login_attempts")
-      .select("success")
-      .eq("email", email)
-      .gte("created_at", since)
-      .limit(50);
-    const fails = (recent ?? []).filter((r) => !r.success).length;
-    if (fails >= MAX_FAIL) {
+    // Count failures from this request source only; never let a caller lock another
+    // person's account by repeatedly submitting their email address.
+    let fails = 0;
+    if (meta.ip) {
+      const since = new Date(Date.now() - LOGIN_RATE_LIMIT_WINDOW_MS).toISOString();
+      const { count, error: attemptsError } = await supabaseAdmin
+        .from("login_attempts")
+        .select("id", { count: "exact", head: true })
+        .eq("ip", meta.ip)
+        .eq("success", false)
+        .gte("created_at", since);
+      if (attemptsError) throw new Error("Sign-in is temporarily unavailable. Please try again shortly.");
+      fails = count ?? 0;
+    }
+    if (isLoginRateLimited(fails, meta.ip)) {
       await logAttempt(supabaseAdmin, { email, success: false, reason: "rate_limited", ...meta });
       return { ok: false as const, code: "rate_limited", message: "Too many attempts. Try again in 15 minutes." };
     }

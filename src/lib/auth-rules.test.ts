@@ -1,6 +1,6 @@
 // @ts-ignore Bun test types are excluded from the browser's ambient types.
 import { describe, it, expect } from "bun:test";
-import { STEP_UP_MS, TRASH_RETENTION_MS, proofIsValid, recoverySessionAllowed, canRestoreTrash } from "./auth-rules";
+import { STEP_UP_MS, TRASH_RETENTION_MS, LOGIN_RATE_LIMIT_WINDOW_MS, LOGIN_RATE_LIMIT_MAX_FAIL, proofIsValid, recoverySessionAllowed, canRestoreTrash, isLoginRateLimited } from "./auth-rules";
 describe("account security rules", () => {
   it("expires step-up after exactly five minutes", () => {
     expect(STEP_UP_MS).toBe(300000);
@@ -21,5 +21,14 @@ describe("account security rules", () => {
     expect(TRASH_RETENTION_MS).toBe(2592000000);
     expect(canRestoreTrash("2026-10-01T00:00:00Z", Date.parse("2026-10-30T23:59:59Z"))).toBe(true);
     expect(canRestoreTrash("2026-10-01T00:00:00Z", Date.parse("2026-10-31T00:00:00Z"))).toBe(false);
+  });
+  it("rate-limits five failed sign-ins from one source within fifteen minutes", () => {
+    expect(LOGIN_RATE_LIMIT_MAX_FAIL).toBe(5);
+    expect(LOGIN_RATE_LIMIT_WINDOW_MS).toBe(900000);
+    expect(isLoginRateLimited(4, "203.0.113.10")).toBe(false);
+    expect(isLoginRateLimited(5, "203.0.113.10")).toBe(true);
+  });
+  it("does not lock out sign-in when no trusted request source is available", () => {
+    expect(isLoginRateLimited(5, null)).toBe(false);
   });
 });
