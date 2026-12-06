@@ -26,6 +26,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           min_supported_version: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           min_supported_version?: string | null
@@ -78,6 +80,7 @@ export type Database = {
           status: Database["public"]["Enums"]["access_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           added_by?: string | null
@@ -105,6 +108,7 @@ export type Database = {
           purpose: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -128,6 +132,7 @@ export type Database = {
           session_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -159,6 +164,7 @@ export type Database = {
           user_id: string
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category_id?: string | null
@@ -206,6 +212,7 @@ export type Database = {
           user_id: string
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           color?: string | null
@@ -249,6 +256,7 @@ export type Database = {
           user_id: string
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -289,6 +297,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           created_at?: string
@@ -328,6 +337,7 @@ export type Database = {
           remaining_balance_after: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -374,6 +384,7 @@ export type Database = {
           user_id: string
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_balance: number
@@ -432,6 +443,7 @@ export type Database = {
           warranty_end_date: string | null
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           assigned_project_id?: string | null
           brand?: string | null
@@ -504,6 +516,7 @@ export type Database = {
           type: Database["public"]["Enums"]["maintenance_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cost?: number | null
           created_at?: string
@@ -547,6 +560,7 @@ export type Database = {
           notes: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -603,6 +617,7 @@ export type Database = {
           user_id: string
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           color?: string | null
@@ -659,6 +674,7 @@ export type Database = {
           unit_price: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -700,6 +716,7 @@ export type Database = {
           reference: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -759,6 +776,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           client_id?: string | null
@@ -820,6 +838,7 @@ export type Database = {
           user_id: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string
           created_at?: string
@@ -850,6 +869,7 @@ export type Database = {
           reason: string | null
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_info?: string | null
@@ -885,6 +905,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           backed_up?: boolean
           counter?: number
@@ -925,6 +946,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_workspace?: Database["public"]["Enums"]["workspace_type"]
           auto_lock_minutes?: number
@@ -963,6 +985,7 @@ export type Database = {
           user_id: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           client_id?: string | null
@@ -1024,6 +1047,7 @@ export type Database = {
           user_id: string
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -1089,6 +1113,7 @@ export type Database = {
           user_id: string
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           account_kind?: Database["public"]["Enums"]["savings_account_kind"]
           compounding_frequency?: Database["public"]["Enums"]["savings_compounding"]
@@ -1133,6 +1158,7 @@ export type Database = {
           notes: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           amount: number
@@ -1182,6 +1208,7 @@ export type Database = {
           metadata: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_info?: string | null
@@ -1209,6 +1236,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1246,6 +1274,7 @@ export type Database = {
           user_id: string
           workspace: Database["public"]["Enums"]["workspace_type"]
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -1345,6 +1374,7 @@ export type Database = {
           purpose: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           challenge: string
           created_at?: string
@@ -1370,15 +1400,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      current_user_email: { Args: never; Returns: string }
+      current_user_email: { Args: Record<PropertyKey, never>; Returns: string }
       email_is_approved: { Args: { _email: string }; Returns: boolean }
       get_session_context: { Args: { p_legal_version: string }; Returns: Json }
-      is_owner: { Args: never; Returns: boolean }
+      is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       reserve_auth_request: {
         Args: { p_purpose: string; p_subject: string }
         Returns: boolean
       }
-      run_recurring_rules: { Args: never; Returns: number }
+      run_recurring_rules: { Args: Record<PropertyKey, never>; Returns: number }
       savings_record_entry: {
         Args: {
           _account_id: string
@@ -1389,7 +1419,7 @@ export type Database = {
         }
         Returns: string
       }
-      show_limit: { Args: never; Returns: number }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
     }
     Enums: {
