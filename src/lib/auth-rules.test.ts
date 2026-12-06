@@ -1,6 +1,6 @@
 // @ts-ignore Bun test types are excluded from the browser's ambient types.
 import { describe, it, expect } from "bun:test";
-import { STEP_UP_MS, TRASH_RETENTION_MS, LOGIN_RATE_LIMIT_WINDOW_MS, LOGIN_RATE_LIMIT_MAX_FAIL, proofIsValid, recoverySessionAllowed, canRestoreTrash, isLoginRateLimited } from "./auth-rules";
+import { STEP_UP_MS, TRASH_RETENTION_MS, LOGIN_RATE_LIMIT_WINDOW_MS, LOGIN_RATE_LIMIT_MAX_FAIL, proofIsValid, recoverySessionAllowed, recoveryTokenHash, canRestoreTrash, isLoginRateLimited } from "./auth-rules";
 describe("account security rules", () => {
   it("expires step-up after exactly five minutes", () => {
     expect(STEP_UP_MS).toBe(300000);
@@ -16,6 +16,11 @@ describe("account security rules", () => {
   it("does not accept ordinary sign-in as password recovery", () => {
     expect(recoverySessionAllowed([{ method: "password" }])).toBe(false);
     expect(recoverySessionAllowed([{ method: "recovery" }])).toBe(true);
+  });
+  it("recognizes recovery links carrying a token hash without requiring a typed code", () => {
+    expect(recoveryTokenHash("?token_hash=mail-link-token&type=recovery")).toBe("mail-link-token");
+    expect(recoveryTokenHash("?token_hash=other-token&type=signup")).toBe(null);
+    expect(recoveryTokenHash("?type=recovery")).toBe(null);
   });
   it("keeps Trash recoverable for thirty days", () => {
     expect(TRASH_RETENTION_MS).toBe(2592000000);

@@ -27,8 +27,8 @@ function ForgotPassword() {
       catch { setError("Couldn't request instructions. Please try again."); } finally { setBusy(false); }
     }}>
       <h1 className="font-display text-xl font-semibold">Forgot password</h1>
-      {sent ? <><p role="status" className="text-sm text-muted-foreground">If an account exists, we have sent instructions</p>
-        <Button asChild className="w-full"><Link to="/reset-password" search={{ email }}>Enter recovery code</Link></Button></> : <>
+      {sent ? <><p role="status" className="text-sm text-muted-foreground">If an account exists, we have sent a reset email. Open the reset link in that email; it will be checked automatically, so you do not need to find or enter a separate code. Check your spam folder if it is missing.</p>
+        <Button asChild className="w-full"><Link to="/reset-password" search={{ email }}>Continue to password reset</Link></Button></> : <>
         <label htmlFor="recovery-email" className="block text-sm text-muted-foreground">Email</label>
         <Input id="recovery-email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <Button disabled={busy} className="w-full">{busy ? "Sending…" : "Send instructions"}</Button></>}

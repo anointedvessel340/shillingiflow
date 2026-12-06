@@ -11,6 +11,11 @@ export function isLoginRateLimited(failedAttempts: number, sourceIp: string | nu
 export function recoverySessionAllowed(methods: { method: string }[]) {
   return methods.some((entry) => entry.method === "recovery");
 }
+export function recoveryTokenHash(search: string) {
+  const params = new URLSearchParams(search);
+  const tokenHash = params.get("token_hash");
+  return params.get("type") === "recovery" && tokenHash?.trim() ? tokenHash : null;
+}
 export function canRestoreTrash(deletedAt: string, now: number) {
   return now - new Date(deletedAt).getTime() < TRASH_RETENTION_MS;
 }
